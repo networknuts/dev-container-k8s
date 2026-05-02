@@ -1,0 +1,29 @@
+FROM mcr.microsoft.com/devcontainers/base:ubuntu
+
+# Avoid prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install base dependencies
+RUN apt-get update && apt-get install -y \
+    curl \
+    git \
+    unzip \
+    bash-completion \
+    ca-certificates \
+    gnupg \
+    lsb-release \
+    jq \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Kubectl version 1.29.2
+RUN curl -L https://dl.k8s.io/release/v1.29.2/bin/linux/amd64/kubectl -o kubectl \
+    && mv kubectl /usr/local/bin && chmod +x /usr/local/bin/kubectl 
+
+# Install Helm version 3.14.0
+RUN curl -L https://get.helm.sh/helm-v3.14.0-linux-amd64.tar.gz -o helm.tar.gz \
+    && tar -xvf helm.tar.gz && mv linux-amd64/helm /usr/local/bin/helm \
+    && rm -rf linux-amd64 helm.tar.gz
+
+# Enable bash completion
+RUN echo "source /etc/bash_completion" >> /root/.bashrc \
+    && echo "source <(helm completion bash)" >> /root/.bashrc

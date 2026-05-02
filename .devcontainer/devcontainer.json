@@ -1,0 +1,19 @@
+{
+  "name": "Kubernetes Dev Environment",
+  "image": "docker.io/aryansr/k8s-dev-container:1.1",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "redhat.vscode-yaml",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "runArgs": ["--network=host"],
+  "postCreateCommand": "kubectl version --client && helm version",
+  "remoteUser": "root",
+  "workspaceFolder": "/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "mounts": ["source=${localEnv:HOME}/.kube,target=/root/.kube,type=bind"]
+}
